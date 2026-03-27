@@ -1,51 +1,14 @@
 import { useState, useEffect } from "react";
 
-const THREAT_DATA = [
-  { time: "00:00", threats: 12 }, { time: "02:00", threats: 8 },
-  { time: "04:00", threats: 45 }, { time: "06:00", threats: 22 },
-  { time: "08:00", threats: 67 }, { time: "10:00", threats: 34 },
-  { time: "12:00", threats: 89 }, { time: "14:00", threats: 56 },
-  { time: "16:00", threats: 120 }, { time: "18:00", threats: 78 },
-  { time: "20:00", threats: 95 }, { time: "22:00", threats: 43 },
-  { time: "24:00", threats: 31 },
-];
+const API_BASE = "http://localhost:8000/api";
 
-const ATTACK_TYPES = [
-  { name: "Malware", value: 38, color: "#6A00FF" },
-  { name: "Phishing", value: 26, color: "#00F5FF" },
-  { name: "DDoS", value: 20, color: "#FF006E" },
-  { name: "Brute Force", value: 16, color: "#FFB800" },
-];
-
-const INCIDENTS = [
-  { time: "14:32:01", type: "DDoS Attack", source: "192.168.4.21", status: "Blocked" },
-  { time: "14:29:47", type: "Phishing", source: "10.0.0.134", status: "Detected" },
-  { time: "14:27:12", type: "Malware", source: "172.16.0.88", status: "Blocked" },
-  { time: "14:21:05", type: "Brute Force", source: "203.0.113.5", status: "Failed" },
-  { time: "14:18:33", type: "SQL Injection", source: "198.51.100.9", status: "Blocked" },
-  { time: "14:11:19", type: "Ransomware", source: "192.0.2.77", status: "Detected" },
-  { time: "14:05:44", type: "Port Scan", source: "10.10.10.10", status: "Failed" },
-];
-
-const MAP_DOTS = [
-  { x: 22, y: 38, size: 6, delay: 0 },
-  { x: 48, y: 42, size: 8, delay: 0.4 },
-  { x: 70, y: 35, size: 5, delay: 0.8 },
-  { x: 55, y: 60, size: 7, delay: 1.2 },
-  { x: 30, y: 55, size: 4, delay: 0.2 },
-  { x: 78, y: 50, size: 6, delay: 0.6 },
-  { x: 15, y: 45, size: 5, delay: 1.0 },
-  { x: 62, y: 25, size: 9, delay: 0.3 },
-  { x: 88, y: 62, size: 4, delay: 0.7 },
-  { x: 40, y: 68, size: 6, delay: 1.5 },
-  { x: 92, y: 38, size: 5, delay: 0.9 },
-  { x: 10, y: 30, size: 7, delay: 1.8 },
-];
-
+// ─────────────────────────────────────────────────────────────────────────────
+// useCountUp  —  smooth animated counter
+// ─────────────────────────────────────────────────────────────────────────────
 function useCountUp(target, duration = 1800) {
   const [count, setCount] = useState(0);
-
   useEffect(() => {
+    if (!target) return;
     let start = 0;
     const step = target / (duration / 16);
     const timer = setInterval(() => {
@@ -57,15 +20,23 @@ function useCountUp(target, duration = 1800) {
         setCount(Math.floor(start));
       }
     }, 16);
-
     return () => clearInterval(timer);
   }, [target, duration]);
-
   return count;
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// StatCard
+// ─────────────────────────────────────────────────────────────────────────────
 function StatCard({ label, value, suffix = "", icon, color, subtext }) {
   const count = useCountUp(value);
+  const rgbMap = {
+    "#6A00FF": "106,0,255",
+    "#00F5FF": "0,245,255",
+    "#FF006E": "255,0,110",
+    "#FFB800": "255,184,0",
+  };
+  const rgb = rgbMap[color] || "106,0,255";
 
   return (
     <div
@@ -73,7 +44,7 @@ function StatCard({ label, value, suffix = "", icon, color, subtext }) {
       style={{
         background: "rgba(255,255,255,0.03)",
         backdropFilter: "blur(20px)",
-        border: `1px solid rgba(${color === "#6A00FF" ? "106,0,255" : color === "#00F5FF" ? "0,245,255" : color === "#FF006E" ? "255,0,110" : "255,184,0"},0.25)`,
+        border: `1px solid rgba(${rgb},0.25)`,
         borderRadius: 16,
         padding: "22px 24px",
         transition: "all 0.3s",
@@ -119,16 +90,18 @@ function StatCard({ label, value, suffix = "", icon, color, subtext }) {
             {count.toLocaleString()}
             {suffix}
           </div>
-          <div
-            style={{
-              color: "rgba(255,255,255,0.3)",
-              fontSize: 11,
-              fontFamily: "monospace",
-              marginTop: 4,
-            }}
-          >
-            {subtext}
-          </div>
+          {subtext && (
+            <div
+              style={{
+                color: "rgba(255,255,255,0.3)",
+                fontSize: 11,
+                fontFamily: "monospace",
+                marginTop: 4,
+              }}
+            >
+              {subtext}
+            </div>
+          )}
         </div>
         <div
           style={{
@@ -151,16 +124,22 @@ function StatCard({ label, value, suffix = "", icon, color, subtext }) {
   );
 }
 
-function LineChart() {
+// ─────────────────────────────────────────────────────────────────────────────
+// LineChart  —  receives `data` prop: [{time, threats}, ...]
+// ─────────────────────────────────────────────────────────────────────────────
+function LineChart({ data = [] }) {
   const [tooltip, setTooltip] = useState(null);
   const W = 600;
   const H = 180;
   const PAD = { t: 20, r: 20, b: 40, l: 40 };
   const chartW = W - PAD.l - PAD.r;
   const chartH = H - PAD.t - PAD.b;
-  const maxV = Math.max(...THREAT_DATA.map((d) => d.threats));
-  const pts = THREAT_DATA.map((d, i) => ({
-    x: PAD.l + (i / (THREAT_DATA.length - 1)) * chartW,
+
+  if (!data.length) return null;
+
+  const maxV = Math.max(...data.map((d) => d.threats), 1);
+  const pts = data.map((d, i) => ({
+    x: PAD.l + (i / (data.length - 1)) * chartW,
     y: PAD.t + chartH - (d.threats / maxV) * chartH,
     ...d,
   }));
@@ -191,7 +170,7 @@ function LineChart() {
             Threat Activity Over Time
           </div>
           <div style={{ color: "rgba(255,255,255,0.35)", fontSize: 11, fontFamily: "monospace" }}>
-            Last 24 hours · Auto-refreshing
+            Last 24 hours · Live data
           </div>
         </div>
         <div
@@ -200,12 +179,12 @@ function LineChart() {
             borderRadius: 20,
             background: "rgba(106,0,255,0.15)",
             border: "1px solid rgba(106,0,255,0.3)",
-            color: "#6A00FF",
+            color: "#a16bff",
             fontSize: 11,
             fontFamily: "'Share Tech Mono', monospace",
           }}
         >
-          ↑ 23% vs yesterday
+          {data.length} data points
         </div>
       </div>
       <div style={{ position: "relative", width: "100%" }}>
@@ -269,7 +248,7 @@ function LineChart() {
           ))}
 
           {pts
-            .filter((_, i) => i % 3 === 0)
+            .filter((_, i) => i % Math.floor(data.length / 6) === 0)
             .map((p, i) => (
               <text
                 key={i}
@@ -325,14 +304,28 @@ function LineChart() {
   );
 }
 
-function AttackDistribution() {
-  const total = ATTACK_TYPES.reduce((s, d) => s + d.value, 0);
+// ─────────────────────────────────────────────────────────────────────────────
+// AttackDistribution  —  receives `data` prop: { Malware: 40, Phishing: 25, … }
+// ─────────────────────────────────────────────────────────────────────────────
+const SLICE_COLORS = ["#FF006E", "#6A00FF", "#00F5FF", "#FFB800", "#00F5A0"];
+
+function AttackDistribution({ data = {} }) {
+  const entries = Object.entries(data);
+  if (!entries.length) return null;
+
+  const attackTypes = entries.map(([name, value], i) => ({
+    name,
+    value,
+    color: SLICE_COLORS[i % SLICE_COLORS.length],
+  }));
+
+  const total = attackTypes.reduce((s, d) => s + d.value, 0) || 1;
   let cumulAngle = -Math.PI / 2;
   const R = 60;
   const cx = 85;
   const cy = 85;
 
-  const slices = ATTACK_TYPES.map((d) => {
+  const slices = attackTypes.map((d) => {
     const angle = (d.value / total) * 2 * Math.PI;
     const startAngle = cumulAngle;
     cumulAngle += angle;
@@ -372,8 +365,8 @@ function AttackDistribution() {
       <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
         <svg viewBox="0 0 170 170" style={{ width: 130, flexShrink: 0 }}>
           <defs>
-            {ATTACK_TYPES.map((d, i) => (
-              <filter key={i} id={`glow${i}`}>
+            {attackTypes.map((_, i) => (
+              <filter key={i} id={`glowAt${i}`}>
                 <feGaussianBlur stdDeviation="3" result="blur" />
                 <feMerge>
                   <feMergeNode in="blur" />
@@ -383,7 +376,7 @@ function AttackDistribution() {
             ))}
           </defs>
           {slices.map((s, i) => (
-            <path key={i} d={s.path} fill={s.color} opacity="0.85" stroke="#0D0D0D" strokeWidth="2" filter={`url(#glow${i})`} />
+            <path key={i} d={s.path} fill={s.color} opacity="0.85" stroke="#0D0D0D" strokeWidth="2" filter={`url(#glowAt${i})`} />
           ))}
           <circle cx={cx} cy={cy} r={32} fill="rgba(13,13,13,0.95)" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
           <text x={cx} y={cy - 4} textAnchor="middle" fill="#fff" fontSize="14" fontWeight="800" fontFamily="'Orbitron', monospace">
@@ -395,7 +388,7 @@ function AttackDistribution() {
         </svg>
 
         <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 10 }}>
-          {ATTACK_TYPES.map((d, i) => (
+          {attackTypes.map((d, i) => (
             <div key={i}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
                 <span style={{ color: "rgba(255,255,255,0.7)", fontSize: 12, fontFamily: "'Share Tech Mono', monospace" }}>{d.name}</span>
@@ -421,6 +414,21 @@ function AttackDistribution() {
   );
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// ThreatMap  —  purely decorative / static visual
+// ─────────────────────────────────────────────────────────────────────────────
+const MAP_DOTS = [
+  { x: 25, y: 35, size: 8, delay: 0 },
+  { x: 48, y: 28, size: 6, delay: 0.4 },
+  { x: 62, y: 45, size: 10, delay: 0.8 },
+  { x: 78, y: 30, size: 7, delay: 0.2 },
+  { x: 35, y: 60, size: 9, delay: 0.6 },
+  { x: 55, y: 55, size: 6, delay: 1.0 },
+  { x: 70, y: 65, size: 8, delay: 0.3 },
+  { x: 20, y: 70, size: 5, delay: 0.7 },
+  { x: 85, y: 50, size: 7, delay: 0.5 },
+];
+
 function ThreatMap() {
   return (
     <div
@@ -436,15 +444,7 @@ function ThreatMap() {
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
         <div>
-          <div
-            style={{
-              fontFamily: "'Orbitron', monospace",
-              fontWeight: 700,
-              color: "#fff",
-              fontSize: 14,
-              marginBottom: 2,
-            }}
-          >
+          <div style={{ fontFamily: "'Orbitron', monospace", fontWeight: 700, color: "#fff", fontSize: 14, marginBottom: 2 }}>
             Live Threat Map
           </div>
           <div style={{ color: "rgba(255,255,255,0.35)", fontSize: 11, fontFamily: "monospace" }}>
@@ -526,12 +526,16 @@ function ThreatMap() {
   );
 }
 
-function IncidentsTable() {
-  const statusStyle = (s) => ({
-    Blocked: { bg: "rgba(0,245,160,0.12)", color: "#00F5A0", border: "rgba(0,245,160,0.3)" },
-    Detected: { bg: "rgba(255,184,0,0.12)", color: "#FFB800", border: "rgba(255,184,0,0.3)" },
-    Failed: { bg: "rgba(255,0,110,0.12)", color: "#FF006E", border: "rgba(255,0,110,0.3)" },
-  }[s]);
+// ─────────────────────────────────────────────────────────────────────────────
+// IncidentsTable  —  receives `data` prop and `total` count
+// ─────────────────────────────────────────────────────────────────────────────
+function IncidentsTable({ data = [] }) {
+  const statusStyle = (s) =>
+    ({
+      Blocked:  { bg: "rgba(0,245,160,0.12)",  color: "#00F5A0", border: "rgba(0,245,160,0.3)"  },
+      Detected: { bg: "rgba(255,184,0,0.12)",   color: "#FFB800", border: "rgba(255,184,0,0.3)"  },
+      Failed:   { bg: "rgba(255,0,110,0.12)",   color: "#FF006E", border: "rgba(255,0,110,0.3)"  },
+    }[s] ?? { bg: "rgba(255,255,255,0.07)", color: "#fff", border: "rgba(255,255,255,0.2)" });
 
   return (
     <div
@@ -548,7 +552,9 @@ function IncidentsTable() {
           <div style={{ fontFamily: "'Orbitron', monospace", fontWeight: 700, color: "#fff", fontSize: 14, marginBottom: 2 }}>
             Recent Incidents
           </div>
-          <div style={{ color: "rgba(255,255,255,0.35)", fontSize: 11, fontFamily: "monospace" }}>{INCIDENTS.length} events in last hour</div>
+          <div style={{ color: "rgba(255,255,255,0.35)", fontSize: 11, fontFamily: "monospace" }}>
+            {data.length} events shown
+          </div>
         </div>
         <button
           style={{
@@ -557,7 +563,7 @@ function IncidentsTable() {
             cursor: "pointer",
             background: "rgba(106,0,255,0.15)",
             border: "1px solid rgba(106,0,255,0.3)",
-            color: "#6A00FF",
+            color: "#a16bff",
             fontSize: 11,
             fontFamily: "'Share Tech Mono', monospace",
           }}
@@ -590,30 +596,33 @@ function IncidentsTable() {
             </tr>
           </thead>
           <tbody>
-            {INCIDENTS.map((row, i) => (
-              <tr key={i} style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }} className="table-row">
-                <td style={{ padding: "11px 12px", fontFamily: "monospace", fontSize: 12, color: "rgba(255,255,255,0.45)" }}>{row.time}</td>
-                <td style={{ padding: "11px 12px", fontFamily: "'Share Tech Mono', monospace", fontSize: 12, color: "#fff" }}>{row.type}</td>
-                <td style={{ padding: "11px 12px", fontFamily: "monospace", fontSize: 12, color: "#00F5FF" }}>{row.source}</td>
-                <td style={{ padding: "11px 12px" }}>
-                  <span
-                    style={{
-                      padding: "3px 10px",
-                      borderRadius: 20,
-                      fontSize: 10,
-                      fontFamily: "'Share Tech Mono', monospace",
-                      fontWeight: 700,
-                      background: statusStyle(row.status).bg,
-                      color: statusStyle(row.status).color,
-                      border: `1px solid ${statusStyle(row.status).border}`,
-                      boxShadow: `0 0 8px ${statusStyle(row.status).color}33`,
-                    }}
-                  >
-                    {row.status}
-                  </span>
-                </td>
-              </tr>
-            ))}
+            {data.map((row, i) => {
+              const st = statusStyle(row.status);
+              return (
+                <tr key={i} style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }} className="table-row">
+                  <td style={{ padding: "11px 12px", fontFamily: "monospace", fontSize: 12, color: "rgba(255,255,255,0.45)" }}>{row.time}</td>
+                  <td style={{ padding: "11px 12px", fontFamily: "'Share Tech Mono', monospace", fontSize: 12, color: "#fff" }}>{row.type}</td>
+                  <td style={{ padding: "11px 12px", fontFamily: "monospace", fontSize: 12, color: "#00F5FF" }}>{row.source}</td>
+                  <td style={{ padding: "11px 12px" }}>
+                    <span
+                      style={{
+                        padding: "3px 10px",
+                        borderRadius: 20,
+                        fontSize: 10,
+                        fontFamily: "'Share Tech Mono', monospace",
+                        fontWeight: 700,
+                        background: st.bg,
+                        color: st.color,
+                        border: `1px solid ${st.border}`,
+                        boxShadow: `0 0 8px ${st.color}33`,
+                      }}
+                    >
+                      {row.status}
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -621,6 +630,9 @@ function IncidentsTable() {
   );
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// CircularProgress
+// ─────────────────────────────────────────────────────────────────────────────
 function CircularProgress({ value, label, color, size = 80 }) {
   const r = 28;
   const cx = size / 2;
@@ -677,12 +689,15 @@ function CircularProgress({ value, label, color, size = 80 }) {
   );
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// SystemHealth  —  static decorative component (no external data needed)
+// ─────────────────────────────────────────────────────────────────────────────
 function SystemHealth() {
   const metrics = [
-    { label: "Firewall", value: 97, color: "#00F5A0" },
-    { label: "AI Engine", value: 84, color: "#6A00FF" },
-    { label: "Network", value: 72, color: "#00F5FF" },
-    { label: "Protection", value: 91, color: "#FFB800" },
+    { label: "Firewall",   value: 97, color: "#00F5A0" },
+    { label: "AI Engine",  value: 84, color: "#6A00FF"  },
+    { label: "Network",    value: 72, color: "#00F5FF"  },
+    { label: "Protection", value: 91, color: "#FFB800"  },
   ];
 
   return (
@@ -695,15 +710,7 @@ function SystemHealth() {
         padding: "20px 24px",
       }}
     >
-      <div
-        style={{
-          fontFamily: "'Orbitron', monospace",
-          fontWeight: 700,
-          color: "#fff",
-          fontSize: 14,
-          marginBottom: 4,
-        }}
-      >
+      <div style={{ fontFamily: "'Orbitron', monospace", fontWeight: 700, color: "#fff", fontSize: 14, marginBottom: 4 }}>
         System Health
       </div>
       <div style={{ color: "rgba(255,255,255,0.35)", fontSize: 11, fontFamily: "monospace", marginBottom: 20 }}>
@@ -718,33 +725,148 @@ function SystemHealth() {
   );
 }
 
-function DashboardContent() {
+// ─────────────────────────────────────────────────────────────────────────────
+// LoadingSpinner
+// ─────────────────────────────────────────────────────────────────────────────
+function LoadingSpinner() {
   return (
-    <div className="dashboard-content">
-      <div className="stats-grid">
-        <StatCard label="Total Threats" value={14832} icon="🛡" color="#6A00FF" subtext="↑ 12% today" />
-        <StatCard label="Active Alerts" value={47} icon="⚠️" color="#FF006E" subtext="7 critical" />
-        <StatCard label="Blocked IPs" value={3241} icon="🚫" color="#00F5FF" subtext="Last 24h" />
-        <StatCard label="AI Risk Score" value={78} suffix="%" icon="🤖" color="#FFB800" subtext="High risk zone" />
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        minHeight: 300,
+        gap: 16,
+      }}
+    >
+      <div
+        style={{
+          width: 48,
+          height: 48,
+          border: "3px solid rgba(106,0,255,0.2)",
+          borderTop: "3px solid #6A00FF",
+          borderRadius: "50%",
+          animation: "spin 0.9s linear infinite",
+        }}
+      />
+      <div style={{ color: "rgba(0,245,255,0.7)", fontFamily: "'Share Tech Mono', monospace", fontSize: 13 }}>
+        Loading dashboard data…
       </div>
+    </div>
+  );
+}
 
-      <div className="charts-grid">
-        <LineChart />
-        <div>
-          <AttackDistribution />
+// ─────────────────────────────────────────────────────────────────────────────
+// DashboardContent  —  fetches all data, wires props
+// ─────────────────────────────────────────────────────────────────────────────
+function DashboardContent() {
+  const [stats, setStats] = useState({
+    total_threats: 0,
+    active_alerts: 0,
+    blocked_ips: 0,
+    risk_score: 0,
+  });
+  const [threats, setThreats] = useState([]);        // [{time, threats}]
+  const [attackTypes, setAttackTypes] = useState({}); // {Malware: 40, …}
+  const [incidents, setIncidents] = useState([]);    // [{time, type, source, status}]
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function fetchAll() {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const [statsRes, threatRes, attackRes, recentRes] = await Promise.all([
+          fetch(`${API_BASE}/dashboard/stats`),
+          fetch(`${API_BASE}/dashboard/threats`),
+          fetch(`${API_BASE}/dashboard/attack-types`),
+          fetch(`${API_BASE}/dashboard/recent`),
+        ]);
+
+        if (!statsRes.ok || !threatRes.ok || !attackRes.ok || !recentRes.ok) {
+          throw new Error("One or more API endpoints returned an error.");
+        }
+
+        const [statsData, threatData, attackData, recentData] = await Promise.all([
+          statsRes.json(),
+          threatRes.json(),
+          attackRes.json(),
+          recentRes.json(),
+        ]);
+
+        setStats(statsData);
+        setThreats(threatData.data ?? []);
+        setAttackTypes(attackData.data ?? {});
+        setIncidents(recentData.data ?? []);
+      } catch (err) {
+        console.error("Dashboard fetch error:", err);
+        setError(err.message || "Failed to load dashboard data.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchAll();
+  }, []);
+
+  if (loading) return <LoadingSpinner />;
+
+  if (error) {
+    return (
+      <div
+        style={{
+          padding: "24px",
+          borderRadius: 12,
+          background: "rgba(255,0,110,0.08)",
+          border: "1px solid rgba(255,0,110,0.3)",
+          color: "#FF006E",
+          fontFamily: "'Share Tech Mono', monospace",
+          fontSize: 13,
+          textAlign: "center",
+        }}
+      >
+        ⚠ {error}
+        <div style={{ color: "rgba(255,255,255,0.4)", marginTop: 8, fontSize: 11 }}>
+          Make sure the backend is running at <code>http://localhost:8000</code>
         </div>
       </div>
+    );
+  }
 
+  return (
+    <div className="dashboard-content">
+      {/* ── Stats row ────────────────────────────────── */}
+      <div className="stats-grid">
+        <StatCard label="Total Threats"  value={stats.total_threats} icon="🛡"  color="#6A00FF" />
+        <StatCard label="Active Alerts"  value={stats.active_alerts} icon="⚠️" color="#FF006E" />
+        <StatCard label="Blocked IPs"    value={stats.blocked_ips}   icon="🚫" color="#00F5FF" />
+        <StatCard label="AI Risk Score"  value={stats.risk_score}    icon="🤖" color="#FFB800" suffix="%" />
+      </div>
+
+      {/* ── Charts row ───────────────────────────────── */}
+      <div className="charts-grid">
+        <LineChart data={threats} />
+        <AttackDistribution data={attackTypes} />
+      </div>
+
+      {/* ── Map + Health row ─────────────────────────── */}
       <div className="map-health-grid">
         <ThreatMap />
         <SystemHealth />
       </div>
 
-      <IncidentsTable />
+      {/* ── Incidents table ──────────────────────────── */}
+      <IncidentsTable data={incidents} />
     </div>
   );
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// DashboardPage  —  root export
+// ─────────────────────────────────────────────────────────────────────────────
 export default function DashboardPage() {
   return (
     <>
@@ -790,8 +912,12 @@ export default function DashboardPage() {
         ::-webkit-scrollbar-thumb { background: rgba(106,0,255,0.4); border-radius: 3px; }
 
         @keyframes mapPulse {
-          0% { transform: translate(-50%,-50%) scale(0); opacity: 0.7; }
+          0%   { transform: translate(-50%,-50%) scale(0); opacity: 0.7; }
           100% { transform: translate(-50%,-50%) scale(4); opacity: 0; }
+        }
+
+        @keyframes spin {
+          to { transform: rotate(360deg); }
         }
 
         .stat-card:hover {

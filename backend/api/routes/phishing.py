@@ -2,6 +2,7 @@ import random
 import re
 import socket
 import time
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 
 from fastapi import APIRouter, HTTPException
@@ -9,6 +10,27 @@ from pydantic import BaseModel
 
 
 router = APIRouter(prefix="/scan", tags=["Phishing Detection"])
+
+
+TLD_COUNTRY_MAP = {
+	".in": ("India", "🇮🇳"),
+	".uk": ("United Kingdom", "🇬🇧"),
+	".us": ("United States", "🇺🇸"),
+	".ru": ("Russia", "🇷🇺"),
+	".cn": ("China", "🇨🇳"),
+	".jp": ("Japan", "🇯🇵"),
+	".de": ("Germany", "🇩🇪"),
+	".fr": ("France", "🇫🇷"),
+	".au": ("Australia", "🇦🇺"),
+	".br": ("Brazil", "🇧🇷"),
+	".ca": ("Canada", "🇨🇦"),
+	".za": ("South Africa", "🇿🇦"),
+	".it": ("Italy", "🇮🇹"),
+	".es": ("Spain", "🇪🇸"),
+	".sg": ("Singapore", "🇸🇬"),
+}
+
+GENERIC_TLDS = {".com", ".org", ".net"}
 
 
 class PhishingScanRequest(BaseModel):
@@ -26,6 +48,48 @@ def _random_ip() -> str:
 def _extract_domain(url: str) -> str:
 	parsed = urlparse(url)
 	return parsed.netloc.lower().split(":")[0]
+
+
+def _extract_tld(domain: str) -> str:
+	parts = domain.rsplit(".", 1)
+	if len(parts) < 2:
+		return ""
+	return f".{parts[-1].lower()}"
+
+
+def _country_from_tld(domain: str) -> dict:
+	tld = _extract_tld(domain)
+	if tld in TLD_COUNTRY_MAP:
+		name, flag = TLD_COUNTRY_MAP[tld]
+		return {
+			"tld": tld,
+			"country": name,
+			"flag": flag,
+		}
+	if tld in GENERIC_TLDS:
+		return {
+			"tld": tld,
+			"country": "Global / Unknown",
+			"flag": "🌐",
+		}
+	return {
+		"tld": tld,
+		"country": "Global / Unknown",
+		"flag": "🌐",
+	}
+
+
+def _build_domain_timeline() -> dict:
+	now = datetime.now(timezone.utc)
+	created_days_ago = random.randint(3, 2800)
+	created = now - timedelta(days=created_days_ago)
+	first_detected = created + timedelta(days=random.randint(0, max(1, created_days_ago // 3)))
+	last_scanned = now
+	return {
+		"created": created.date().isoformat(),
+		"first_detected": first_detected.date().isoformat(),
+		"last_scanned": last_scanned.date().isoformat(),
+	}
 
 
 def _random_domain_age() -> str:
@@ -102,6 +166,7 @@ async def scan_phishing_url(payload: PhishingScanRequest):
 
 	start = time.perf_counter()
 	domain = _extract_domain(url)
+	geo = _country_from_tld(domain)
 	verdict, risk_score, reasons = _risk_from_url(url)
 
 	ssl_ok = random.random() > 0.28
@@ -127,10 +192,14 @@ async def scan_phishing_url(payload: PhishingScanRequest):
 		"domain_info": {
 			"domain": domain,
 			"ip_address": resolved_ip,
-			"country": random.choice(["US", "DE", "SG", "IN", "NL", "RU", "BR"]),
+			"country": geo["country"],
 			"domain_age": _random_domain_age(),
 			"ssl_status": "Valid" if ssl_ok else "Invalid / Self-Signed",
+			"country_flag": geo["flag"],
+			"tld": geo["tld"],
 		},
+		"geo_location": geo,
+		"domain_timeline": _build_domain_timeline(),
 		"detection_breakdown": _build_breakdown(risk_score),
 		"url_analysis": {
 			"has_suspicious_keywords": any(k in url.lower() for k in ["login", "verify", "update", "wallet", "bank"]),
