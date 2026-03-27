@@ -99,7 +99,7 @@ function StatCard({ label, value, suffix = "", icon, color, subtext }) {
             style={{
               color: "rgba(255,255,255,0.45)",
               fontSize: 11,
-              fontFamily: "'Share Tech Mono', monospace",
+              fontFamily: "'Inter', 'Segoe UI', sans-serif",
               letterSpacing: 1.5,
               textTransform: "uppercase",
               marginBottom: 8,
@@ -109,7 +109,7 @@ function StatCard({ label, value, suffix = "", icon, color, subtext }) {
           </div>
           <div
             style={{
-              fontFamily: "'Orbitron', monospace",
+              fontFamily: "'Manrope', 'Segoe UI', sans-serif",
               fontWeight: 800,
               fontSize: 32,
               color: "#fff",
@@ -181,7 +181,7 @@ function LineChart() {
         <div>
           <div
             style={{
-              fontFamily: "'Orbitron', monospace",
+              fontFamily: "'Manrope', 'Segoe UI', sans-serif",
               fontWeight: 700,
               color: "#fff",
               fontSize: 14,
@@ -202,7 +202,7 @@ function LineChart() {
             border: "1px solid rgba(106,0,255,0.3)",
             color: "#6A00FF",
             fontSize: 11,
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Inter', 'Segoe UI', sans-serif",
           }}
         >
           ↑ 23% vs yesterday
@@ -356,7 +356,7 @@ function AttackDistribution() {
     >
       <div
         style={{
-          fontFamily: "'Orbitron', monospace",
+          fontFamily: "'Manrope', 'Segoe UI', sans-serif",
           fontWeight: 700,
           color: "#fff",
           fontSize: 14,
@@ -386,7 +386,7 @@ function AttackDistribution() {
             <path key={i} d={s.path} fill={s.color} opacity="0.85" stroke="#0D0D0D" strokeWidth="2" filter={`url(#glow${i})`} />
           ))}
           <circle cx={cx} cy={cy} r={32} fill="rgba(13,13,13,0.95)" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
-          <text x={cx} y={cy - 4} textAnchor="middle" fill="#fff" fontSize="14" fontWeight="800" fontFamily="'Orbitron', monospace">
+          <text x={cx} y={cy - 4} textAnchor="middle" fill="#fff" fontSize="14" fontWeight="800" fontFamily="'Manrope', 'Segoe UI', sans-serif">
             {total}
           </text>
           <text x={cx} y={cy + 10} textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="7" fontFamily="monospace">
@@ -398,7 +398,7 @@ function AttackDistribution() {
           {ATTACK_TYPES.map((d, i) => (
             <div key={i}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-                <span style={{ color: "rgba(255,255,255,0.7)", fontSize: 12, fontFamily: "'Share Tech Mono', monospace" }}>{d.name}</span>
+                <span style={{ color: "rgba(255,255,255,0.7)", fontSize: 12, fontFamily: "'Inter', 'Segoe UI', sans-serif" }}>{d.name}</span>
                 <span style={{ color: d.color, fontSize: 12, fontWeight: 700, fontFamily: "monospace" }}>{d.value}%</span>
               </div>
               <div style={{ height: 5, borderRadius: 3, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
@@ -438,7 +438,7 @@ function ThreatMap() {
         <div>
           <div
             style={{
-              fontFamily: "'Orbitron', monospace",
+              fontFamily: "'Manrope', 'Segoe UI', sans-serif",
               fontWeight: 700,
               color: "#fff",
               fontSize: 14,
@@ -545,7 +545,7 @@ function IncidentsTable() {
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
         <div>
-          <div style={{ fontFamily: "'Orbitron', monospace", fontWeight: 700, color: "#fff", fontSize: 14, marginBottom: 2 }}>
+          <div style={{ fontFamily: "'Manrope', 'Segoe UI', sans-serif", fontWeight: 700, color: "#fff", fontSize: 14, marginBottom: 2 }}>
             Recent Incidents
           </div>
           <div style={{ color: "rgba(255,255,255,0.35)", fontSize: 11, fontFamily: "monospace" }}>{INCIDENTS.length} events in last hour</div>
@@ -559,7 +559,7 @@ function IncidentsTable() {
             border: "1px solid rgba(106,0,255,0.3)",
             color: "#6A00FF",
             fontSize: 11,
-            fontFamily: "'Share Tech Mono', monospace",
+            fontFamily: "'Inter', 'Segoe UI', sans-serif",
           }}
         >
           View All →
@@ -578,7 +578,7 @@ function IncidentsTable() {
                     padding: "8px 12px",
                     color: "rgba(255,255,255,0.3)",
                     fontSize: 10,
-                    fontFamily: "'Share Tech Mono', monospace",
+                    fontFamily: "'Inter', 'Segoe UI', sans-serif",
                     letterSpacing: 1.5,
                     textTransform: "uppercase",
                     borderBottom: "1px solid rgba(255,255,255,0.06)",
@@ -593,7 +593,7 @@ function IncidentsTable() {
             {INCIDENTS.map((row, i) => (
               <tr key={i} style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }} className="table-row">
                 <td style={{ padding: "11px 12px", fontFamily: "monospace", fontSize: 12, color: "rgba(255,255,255,0.45)" }}>{row.time}</td>
-                <td style={{ padding: "11px 12px", fontFamily: "'Share Tech Mono', monospace", fontSize: 12, color: "#fff" }}>{row.type}</td>
+                <td style={{ padding: "11px 12px", fontFamily: "'Inter', 'Segoe UI', sans-serif", fontSize: 12, color: "#fff" }}>{row.type}</td>
                 <td style={{ padding: "11px 12px", fontFamily: "monospace", fontSize: 12, color: "#00F5FF" }}>{row.source}</td>
                 <td style={{ padding: "11px 12px" }}>
                   <span
@@ -601,7 +601,7 @@ function IncidentsTable() {
                       padding: "3px 10px",
                       borderRadius: 20,
                       fontSize: 10,
-                      fontFamily: "'Share Tech Mono', monospace",
+                      fontFamily: "'Inter', 'Segoe UI', sans-serif",
                       fontWeight: 700,
                       background: statusStyle(row.status).bg,
                       color: statusStyle(row.status).color,
@@ -653,7 +653,7 @@ function CircularProgress({ value, label, color, size = 80 }) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            fontFamily: "'Orbitron', monospace",
+            fontFamily: "'Manrope', 'Segoe UI', sans-serif",
             fontWeight: 700,
             fontSize: 13,
             color: "#fff",
@@ -666,7 +666,7 @@ function CircularProgress({ value, label, color, size = 80 }) {
         style={{
           color: "rgba(255,255,255,0.5)",
           fontSize: 10,
-          fontFamily: "'Share Tech Mono', monospace",
+          fontFamily: "'Inter', 'Segoe UI', sans-serif",
           letterSpacing: 0.5,
           textAlign: "center",
         }}
@@ -697,7 +697,7 @@ function SystemHealth() {
     >
       <div
         style={{
-          fontFamily: "'Orbitron', monospace",
+          fontFamily: "'Manrope', 'Segoe UI', sans-serif",
           fontWeight: 700,
           color: "#fff",
           fontSize: 14,
@@ -749,8 +749,6 @@ export default function DashboardPage() {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;800;900&family=Share+Tech+Mono&display=swap');
-
         *, *::before, *::after { box-sizing: border-box; }
 
         .dashboard-wrapper {
@@ -758,7 +756,7 @@ export default function DashboardPage() {
           max-width: 1280px;
           margin: 0 auto;
           padding: 20px;
-          font-family: 'Share Tech Mono', monospace;
+          font-family: 'Inter', 'Segoe UI', sans-serif;
         }
 
         .dashboard-content {

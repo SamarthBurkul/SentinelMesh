@@ -1,0 +1,77 @@
+
+> sentinelmesh-frontend@1.0.0 dev
+> vite --host 127.0.0.1 --port 5173 --strictPort
+
+
+  [32m[1mVITE[22m v5.4.21[39m  [2mready in [0m[1m2234[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5173[22m/[39m
+[2m11:47:25 pm[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/utils/api.js[22m
+[2m11:53:04 pm[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/red-team/RedTeamLaunchPanel.jsx[22m
+[2m11:53:04 pm[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/red-team/SimulationProgressBar.jsx[22m
+[2m11:53:04 pm[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/red-team/HealingStatusFeed.jsx[22m
+[2m11:53:04 pm[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/red-team/WeaknessReport.jsx[22m
+[2m11:54:58 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/RedTeamPage.jsx, /src/styles.css[22m
+[2m11:55:16 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/RedTeamPage.jsx, /src/styles.css[22m
+[2m11:55:16 pm[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/RedTeamPage.jsx, /src/styles.css[22m
+[2m12:04:44 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/red-team/RedTeamLaunchPanel.jsx, /src/styles.css[22m
+[2m12:04:44 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/RedTeamPage.jsx, /src/styles.css[22m
+[2m12:08:23 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles.css, /src/pages/RedTeamPage.jsx[22m
+[2m12:10:15 am[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/alerts/AlertSeverityBadge.jsx[22m
+[2m12:10:15 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/AlertsPage.jsx, /src/styles.css[22m
+[2m12:10:15 am[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/alerts/AlertDetailDrawer.jsx[22m
+[2m12:10:16 am[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/alerts/AlertNotificationBell.jsx[22m
+[2m12:30:55 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles.css, /src/pages/RedTeamPage.jsx, /src/pages/AlertsPage.jsx[22m
+[2m12:32:07 am[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/policy-chat/QuickQuerySuggestions.jsx[22m
+[2m12:32:07 am[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/policy-chat/PolicySourceCitation.jsx[22m
+[2m12:32:07 am[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/policy-chat/PolicyChatWindow.jsx[22m
+[2m12:32:07 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/PolicyChatPage.jsx, /src/styles.css[22m
+[2m12:41:05 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles.css, /src/pages/RedTeamPage.jsx, /src/pages/AlertsPage.jsx, /src/pages/PolicyChatPage.jsx[22m
+[2m12:42:26 am[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/honeypot/HoneypotStatusGrid.jsx[22m
+[2m12:42:26 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/HoneypotPage.jsx, /src/styles.css[22m
+[2m12:42:26 am[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/honeypot/DeceptionRuleEditor.jsx[22m
+[2m12:42:26 am[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/honeypot/AttackerSessionLog.jsx[22m
+[2m12:48:57 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles.css[22m
+[2m12:48:57 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/AlertsPage.jsx, /src/styles.css[22m
+[2m12:48:57 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/HoneypotPage.jsx, /src/styles.css[22m
+[2m12:48:57 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/PolicyChatPage.jsx, /src/styles.css[22m
+[2m12:48:57 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/RedTeamPage.jsx, /src/styles.css[22m
+[2m12:49:26 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/PhishingDetectionPage.jsx, /src/styles.css[22m
+[2m12:49:26 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/components/red-team/RedTeamLaunchPanel.jsx, /src/styles.css[22m
+[2m12:49:26 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/VulnerabilityPage.jsx, /src/styles.css[22m
+[2m12:49:48 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/DashboardPage.jsx, /src/styles.css[22m
+[2m12:52:17 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.jsx, /src/styles.css[22m
+[2m12:55:30 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/DashboardPage.jsx, /src/styles.css[22m
+[2m12:56:35 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/DashboardPage.jsx, /src/styles.css[22m
+[2m1:00:59 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/DashboardPage.jsx, /src/styles.css[22m
+[2m1:03:42 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/DashboardPage.jsx, /src/styles.css[22m
+[2m1:23:51 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LandingPage.jsx, /src/styles.css[22m
+[2m1:24:22 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/App.jsx, /src/styles.css[22m
+[2m1:27:13 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/VulnerabilityPage.jsx, /src/styles.css[22m
+[2m1:27:22 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/PhishingDetectionPage.jsx, /src/styles.css[22m
+[2m1:28:45 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles.css[22m
+[2m1:29:04 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles.css[22m
+[2m1:29:13 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/VulnerabilityPage.jsx, /src/styles.css[22m
+[2m1:29:22 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/PhishingDetectionPage.jsx, /src/styles.css[22m
+[2m1:29:30 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/RedTeamPage.jsx, /src/styles.css[22m
+[2m1:29:37 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/AlertsPage.jsx, /src/styles.css[22m
+[2m1:31:41 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/HoneypotPage.jsx, /src/styles.css[22m
+[2m1:34:17 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles.css[22m
+[2m1:34:24 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/AlertsPage.jsx, /src/styles.css[22m
+[2m1:34:31 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles.css[22m
+[2m1:34:52 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/VulnerabilityPage.jsx, /src/styles.css[22m
+[2m1:35:01 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/RedTeamPage.jsx, /src/styles.css[22m
+[2m1:36:02 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/PolicyChatPage.jsx, /src/styles.css[22m
+[2m1:39:38 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LandingPage.jsx, /src/styles.css[22m
+[2m1:39:45 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LandingPage.jsx, /src/styles.css[22m
+[2m1:40:56 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LandingPage.jsx, /src/styles.css[22m
+[2m1:41:05 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LandingPage.jsx, /src/styles.css[22m
+[2m1:41:42 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LandingPage.jsx, /src/styles.css[22m
+[2m1:43:03 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LandingPage.jsx, /src/styles.css[22m
+[2m1:43:41 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LandingPage.jsx, /src/styles.css[22m
+[2m1:43:49 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LandingPage.jsx, /src/styles.css[22m
+[2m1:45:47 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LandingPage.jsx, /src/styles.css[22m
+[2m1:45:55 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LandingPage.jsx, /src/styles.css[22m
+[2m1:46:30 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LandingPage.jsx, /src/styles.css[22m
+[2m1:46:42 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LandingPage.jsx, /src/styles.css[22m
+[2m1:46:56 am[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/LandingPage.jsx, /src/styles.css[22m
